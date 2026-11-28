@@ -102,17 +102,20 @@ std::ostream& Rational::write_to(std::ostream& ostrm) const noexcept {
 std::istream& Rational::read_from(std::istream& istrm) noexcept {
     std::int32_t num = 0, den = 1;
     char slash = 0;
-    istrm >> num >> slash >> den;
-    if (!istrm.fail()) {
-        if ('/' == slash && 0 != den) {
-            num_ = num;
-            den_ = den;
-            normalize();
-        }
-        else {
-            istrm.setstate(std::ios_base::failbit);
-        }
+    if (!(istrm >> num)) return istrm;
+    if (!istrm.get(slash)) return istrm;
+    if (slash != '/') {
+        istrm.setstate(std::ios_base::failbit);
+        return istrm;
     }
+    if (!(istrm >> den)) return istrm;
+    if (den == 0) {
+        istrm.setstate(std::ios_base::failbit);
+        return istrm;
+    }
+    num_ = num;
+    den_ = den;
+    normalize();
     return istrm;
 }
 
