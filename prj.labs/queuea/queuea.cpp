@@ -1,20 +1,20 @@
-#include <queuea/queuea.h>
+#include <queuea/queuea.hpp>
 
 #include <stdexcept>
 
-QueueA::QueueA() : data_(new std::int64_t[capacity_]) {}
+QueueA::QueueA() : data_(new T[capacity_]) {}
 
 QueueA::~QueueA() {
     delete[] data_;
 }
 
-bool QueueA::isempty() const noexcept {
+bool QueueA::is_empty() const noexcept {
     return size_ == 0;
 }
-void QueueA::push(std::int64_t value) {
+void QueueA::push(T value) {
     if (size_ == capacity_) {
         std::size_t new_capacity = capacity_ * 2;
-        std::int64_t* new_data = new std::int64_t[new_capacity];
+        T* new_data = new T[new_capacity];
 
         for (std::size_t i = 0; i < size_; ++i) {
             new_data[i] = data_[(head_ + i) % capacity_];
@@ -32,28 +32,28 @@ void QueueA::push(std::int64_t value) {
     ++size_;
 }
 
-void QueueA::pop() {
-    if (isempty()) return;
+void QueueA::pop() noexcept {
+    if (is_empty()) return;
 
     head_ = (head_ + 1) % capacity_;
     --size_;
 }
-std::int64_t& QueueA::top() {
-    if (isempty()) {
+QueueA::T& QueueA::top() {
+    if (is_empty()) {
         throw std::out_of_range("Queue is empty");
     }
     return data_[head_];
 }
 
-const std::int64_t& QueueA::top() const {
-    if (isempty()) {
+const QueueA::T& QueueA::top() const {
+    if (is_empty()) {
         throw std::out_of_range("Queue is empty");
     }
     return data_[head_];
 }
 QueueA::QueueA(const QueueA& other)
     : capacity_(other.capacity_), size_(other.size_),
-    data_(new std::int64_t[capacity_]) {
+    data_(new T[capacity_]) {
     for (std::size_t i = 0; i < size_; ++i) {
         data_[i] = other.data_[(other.head_ + i) % capacity_];
     }
@@ -63,7 +63,7 @@ QueueA::QueueA(const QueueA& other)
 QueueA& QueueA::operator=(const QueueA& other) {
     if (this == &other) return *this;
 
-    std::int64_t* new_data = new std::int64_t[other.capacity_];
+    T* new_data = new T[other.capacity_];
     for (std::size_t i = 0; i < other.size_; ++i) {
         new_data[i] = other.data_[(other.head_ + i) % other.capacity_];
     }
@@ -75,4 +75,10 @@ QueueA& QueueA::operator=(const QueueA& other) {
     head_ = 0;
     tail_ = size_ % capacity_;
     return *this;
+}
+
+void QueueA::clear() noexcept {
+    size_ = 0;
+    head_ = 0;
+    tail_ = 0;
 }
