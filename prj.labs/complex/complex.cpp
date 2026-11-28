@@ -71,16 +71,25 @@ std::ostream& Complex::write_to(std::ostream& ostrm) const noexcept {
 std::istream& Complex::read_from(std::istream& istrm) noexcept {
     char left = 0, comma = 0, right = 0;
     double real = 0.0, imaginary = 0.0;
-    istrm >> left >> real >> comma >> imaginary >> right;
-    if (!istrm.fail()) {
-        if (leftBrace == left && separator == comma && rightBrace == right) {
-            re = real;
-            im = imaginary;
-        }
-        else {
-            istrm.setstate(std::ios_base::failbit);
-        }
+    if (!(istrm >> left)) return istrm;
+    if (left != leftBrace) {
+        istrm.setstate(std::ios_base::failbit);
+        return istrm;
     }
+    if (!(istrm >> real)) return istrm;
+    if (!istrm.get(comma)) return istrm;
+    if (comma != separator) {
+        istrm.setstate(std::ios_base::failbit);
+        return istrm;
+    }
+    if (!(istrm >> imaginary)) return istrm;
+    if (!istrm.get(right)) return istrm;
+    if (right != rightBrace) {
+        istrm.setstate(std::ios_base::failbit);
+        return istrm;
+    }
+    re = real;
+    im = imaginary;
     return istrm;
 }
 
