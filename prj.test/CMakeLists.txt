@@ -9,3 +9,7 @@ target_link_libraries(stacka_test PRIVATE stacka)
 target_include_directories(stacka_test PRIVATE ${CMAKE_SOURCE_DIR}/prj.thirdparty)
 add_executable(queuea_test queuea_test.cpp)
 target_link_libraries(queuea_test PRIVATE queuea)
+
+add_executable(stackl_test stackl_test.cpp)
+target_link_libraries(stackl_test PRIVATE stackl)
+target_include_directories(stackl_test PRIVATE ${CMAKE_SOURCE_DIR}/prj.thirdparty)
