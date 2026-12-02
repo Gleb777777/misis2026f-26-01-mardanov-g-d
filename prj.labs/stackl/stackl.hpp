@@ -1,35 +1,28 @@
 #pragma once
-#ifndef STACKL_STACKL_HPP
-#define STACKL_STACKL_HPP
 
-#include <cstddef>
 #include <cstdint>
 
-class Stackl final {
+class StackL final {
 public:
-	using template = std::uint8_t;
-public:
-	StackL() = default;
+    using T = std::uint8_t;
 
-	StackL(const StackL& src);
+    StackL() = default;
+    StackL(const StackL& src);
+    StackL& operator=(const StackL& src);
+    ~StackL() noexcept;
 
-	StackL& operator=(const StackL& src);
-
-	~StackL() noexcept;
-
-	[[nodiscard]] bool is_empty() const noexcept;
-	void pop() noexcept;
-
-	void push(const T val);
-	[[nodiscard]] T& top() const&;
-	[[nodiscard]] const T& top() const&;
-	void clear() noexcept;
+    [[nodiscard]] bool is_empty() const noexcept;
+    void push(T val);
+    void pop() noexcept;
+    [[nodiscard]] T& top() &;
+    [[nodiscard]] const T& top() const &;
+    void clear() noexcept;
 
 private:
-	struct Node {
-		T val = T();
-		Node* next = nullptr;
-	};
-	Node* head_ = nullptr;
+    struct Node {
+        T val;
+        Node* next;
+    };
+
+    Node* head_ = nullptr;
 };
-#endif
