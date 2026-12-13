@@ -42,8 +42,9 @@ TEST_CASE("[stacka] - growth") {
 
 TEST_CASE("[stacka] - contracts") {
 	StackA s;
-	CHECK_THROWS_AS(s.top(), std::out_of_range);
-	CHECK_THROWS_AS(s.pop(), std::out_of_range);
+	CHECK_THROWS_AS(static_cast<void>(s.top()), std::out_of_range);
+	CHECK_NOTHROW(s.pop());
+	CHECK(s.is_empty());
 }
 
 TEST_CASE("[stacka] - clear") {

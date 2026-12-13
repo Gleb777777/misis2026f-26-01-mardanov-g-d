@@ -44,7 +44,7 @@ TEST_CASE("[rational] - arithmetic") {
 	CHECK(2 * Rational(1, 4) == Rational(1, 2));
 	CHECK(1 / Rational(2, 3) == Rational(3, 2));
 	CHECK(-Rational(1, 2) == Rational(-1, 2));
-	CHECK_THROWS(Rational(1, 2) / Rational(0));
+	CHECK_THROWS(static_cast<void>(Rational(1, 2) / Rational(0)));
 }
 
 TEST_CASE("[rational] - io") {
