@@ -44,21 +44,18 @@ void StackA::push(const Value v) {
     data_[size_++] = v;
 }
 
-void StackA::pop() {
-    if (0 == size_) {
-        throw std::out_of_range("pop from empty StackA");
-    }
-    --size_;
+void StackA::pop() noexcept {
+    if (size_ > 0) --size_;
 }
 
-StackA::Value& StackA::top() {
+StackA::Value& StackA::top() & {
     if (0 == size_) {
         throw std::out_of_range("top of empty StackA");
     }
     return data_[size_ - 1];
 }
 
-const StackA::Value& StackA::top() const {
+const StackA::Value& StackA::top() const & {
     if (0 == size_) {
         throw std::out_of_range("top of empty StackA");
     }
