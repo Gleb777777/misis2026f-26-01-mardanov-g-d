@@ -3,10 +3,12 @@
 #define STACKA_STACKA_HPP
 
 #include <cstddef>
+#include <cstdint>
 
-class StackA {
+class StackA final {
 public:
-	using Value = int;
+	using T = std::int64_t;
+	using Value = T;
 
 	StackA() = default;
 	StackA(const StackA& rhs);
@@ -16,9 +18,10 @@ public:
 	StackA& operator=(StackA&& rhs) noexcept;
 
 	void push(Value v);
-	void pop();
-	[[nodiscard]] Value& top();
-	[[nodiscard]] const Value& top() const;
+	void pop() noexcept;
+	[[nodiscard]] Value& top() &;
+	[[nodiscard]] const Value& top() const &;
+	[[nodiscard]] bool is_empty() const noexcept { return 0 == size_; }
 	[[nodiscard]] bool empty() const noexcept { return 0 == size_; }
 	[[nodiscard]] std::size_t size() const noexcept { return size_; }
 	void clear() noexcept { size_ = 0; }
