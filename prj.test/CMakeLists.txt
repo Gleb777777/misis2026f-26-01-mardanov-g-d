@@ -15,3 +15,12 @@ target_include_directories(queuea_test PRIVATE ${CMAKE_SOURCE_DIR}/prj.thirdpart
 add_executable(stackl_test stackl_test.cpp)
 target_link_libraries(stackl_test PRIVATE stackl)
 target_include_directories(stackl_test PRIVATE ${CMAKE_SOURCE_DIR}/prj.thirdparty)
+
+add_executable(arrayd_test arrayd_test.cpp)
+target_link_libraries(arrayd_test PRIVATE arrayd)
+
+add_executable(arrayt_test arrayt_test.cpp)
+target_link_libraries(arrayt_test PRIVATE arrayt)
+
+add_executable(queuel_test queuel_test.cpp)
+target_link_libraries(queuel_test PRIVATE queuel)

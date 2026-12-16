@@ -3,3 +3,7 @@ add_subdirectory(rational)
 add_subdirectory(stacka)
 add_subdirectory(queuea)
 add_subdirectory(stackl)
+
+add_subdirectory(arrayd)
+add_subdirectory(arrayt)
+add_subdirectory(queuel)
