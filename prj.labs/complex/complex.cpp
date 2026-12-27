@@ -77,13 +77,13 @@ std::istream& Complex::read_from(std::istream& istrm) noexcept {
         return istrm;
     }
     if (!(istrm >> real)) return istrm;
-    if (!istrm.get(comma)) return istrm;
+    if (!(istrm >> comma)) return istrm;
     if (comma != separator) {
         istrm.setstate(std::ios_base::failbit);
         return istrm;
     }
     if (!(istrm >> imaginary)) return istrm;
-    if (!istrm.get(right)) return istrm;
+    if (!(istrm >> right)) return istrm;
     if (right != rightBrace) {
         istrm.setstate(std::ios_base::failbit);
         return istrm;
