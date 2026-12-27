@@ -103,7 +103,7 @@ std::istream& Rational::read_from(std::istream& istrm) noexcept {
     std::int32_t num = 0, den = 1;
     char slash = 0;
     if (!(istrm >> num)) return istrm;
-    if (!istrm.get(slash)) return istrm;
+    if (!(istrm >> slash)) return istrm;
     if (slash != '/') {
         istrm.setstate(std::ios_base::failbit);
         return istrm;
