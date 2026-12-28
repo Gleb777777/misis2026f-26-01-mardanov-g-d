@@ -70,7 +70,9 @@ void StackA::swap(StackA& rhs) noexcept {
 
 void StackA::reserve(const std::size_t new_capacity) {
     Value* new_data = new Value[new_capacity];
-    std::copy(data_, data_ + size_, new_data);
+    if (size_ > 0) {
+        std::copy(data_, data_ + size_, new_data);
+    }
     delete[] data_;
     data_ = new_data;
     capacity_ = new_capacity;

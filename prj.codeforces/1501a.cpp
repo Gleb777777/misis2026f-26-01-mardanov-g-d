@@ -17,17 +17,22 @@ int main() {
 			std::cin >> tm[i];
 		}
 
-		int dep = 0;
-		int prosh = 0;
-		int ariive = 0;
-		int stay = 0;
+		int actual_departure = 0;
+		int previous_departure = 0;
+		int actual_arrival = 0;
 		for (int i = 0; i < n; i++) {
-			ariive = dep + a[i] - prosh + tm[i];
-			stay = (b[i] - a[i]) / 2;
-			prosh = b[i];
+			actual_arrival = actual_departure + a[i] - previous_departure + tm[i];
+			if (i + 1 < n) {
+				int earliest = actual_arrival + (b[i] - a[i] + 1) / 2;
+				if (earliest > b[i]) {
+					actual_departure = earliest;
+				} else {
+					actual_departure = b[i];
+				}
+				previous_departure = b[i];
+			}
 		}
+		std::cout << actual_arrival << "\n";
 	}
-	std::cout << ariive << "\n";
-
 	return 0;
 }

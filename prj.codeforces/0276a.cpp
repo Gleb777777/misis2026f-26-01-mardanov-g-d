@@ -15,7 +15,7 @@ int main() {
 		else {
 			udovoletvorenie = f_i;
 		}
-		if (udovoletvorenie > answer) {
+		if (i == 0 || udovoletvorenie > answer) {
 			answer = udovoletvorenie;
 		}
 	}

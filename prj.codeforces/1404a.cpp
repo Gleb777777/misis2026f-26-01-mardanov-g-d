@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <vector>
 
 int main() {
     int t;
@@ -8,8 +9,7 @@ int main() {
         int n, k;
         std::string s;
         std::cin >> n >> k >> s;
-        int g[300];
-        for (int i = 0; i < k; i++) g[i] = -1;
+        std::vector<int> g(k, -1);
         bool ok = true;
         for (int i = 0; i < n; i++) {
             if (s[i] == '?') continue;
