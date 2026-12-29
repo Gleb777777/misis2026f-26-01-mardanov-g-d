@@ -1,9 +1,9 @@
-STAMP: 20261224-140415
+STAMP: 20261229-213231
 OK: file codeforces.id is correct
 OK: CMake generator successed
 OK: folder prj.codeforces structure is correct
 STATUS: lab complex - test-ok
-STATUS: lab complex_io - test-failed
+STATUS: lab complex_io - test-ok
 STATUS: lab complex_m - test-ok
 STATUS: lab rational - test-ok
 STATUS: lab rational_io - test-failed
